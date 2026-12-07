@@ -17,3 +17,6 @@ allowBuilds:
   lmdb: true
   msgpackr-extract: true
   sharp: true
+# Gatsby は .cache 内のコードから gatsby の間接依存 (mitt など) を直接 import するため、
+# npm と同じフラットな node_modules 構造にする
+nodeLinker: hoisted
