@@ -32,6 +32,7 @@ module.exports = {
       resolve: `gatsby-transformer-remark`,
       options: {
         plugins: [
+          `gatsby-remark-heading-ids`,
           {
             resolve: `gatsby-remark-images`,
             options: {
