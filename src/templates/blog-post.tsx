@@ -71,6 +71,14 @@ const BlogPostTemplate: React.FC<Props> = ({ data, pageContext, location }) => {
             {post.frontmatter.date}
           </p>
         </header>
+        {post.tableOfContents && (
+          <nav aria-label="目次" style={{ marginBottom: rhythm(1) }}>
+            <details open>
+              <summary style={{ cursor: "pointer" }}>目次</summary>
+              <div dangerouslySetInnerHTML={{ __html: post.tableOfContents }} />
+            </details>
+          </nav>
+        )}
         <section dangerouslySetInnerHTML={{ __html: post.html }} />
         <hr
           style={{
@@ -127,6 +135,7 @@ export const pageQuery = graphql`
       id
       excerpt(pruneLength: 160)
       html
+      tableOfContents(maxDepth: 3)
       frontmatter {
         title
         date(formatString: "MMMM DD, YYYY")
